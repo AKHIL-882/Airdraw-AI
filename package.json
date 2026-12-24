@@ -14,7 +14,7 @@
     "test": "vitest run",
     "server:dev": "npx wrangler dev -c server/wrangler.toml",
     "server:deploy": "npx wrangler deploy -c server/wrangler.toml",
-    "deploy": "npm run build && npx wrangler pages deploy dist"
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

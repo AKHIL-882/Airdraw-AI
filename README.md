@@ -84,7 +84,7 @@ The **🪄 Magic** tab turns hand gestures into particle effects and sounds: hea
 
 Real-world lighting estimation is not implemented.
 
-## Deploy to Cloudflare Pages (free)
+## Deploy to Cloudflare (free)
 
 1. Push this folder to a GitHub repository:
 
@@ -97,9 +97,9 @@ Real-world lighting estimation is not implemented.
    git push -u origin main
    ```
 
-2. In the Cloudflare dashboard open **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
-3. Set framework preset **Vite**, build command `npm run build`, output directory `dist`. Node 22 is read from `.node-version`.
-4. Deploy. You get an HTTPS URL (`https://<project>.pages.dev`), and every push to `main` redeploys.
+2. In the Cloudflare dashboard open **Workers & Pages → Create** and pick the repository.
+3. Project name `airdraw-ai` (it must match `name` in `wrangler.toml`), build command `npm run build`, deploy command `npx wrangler deploy`, path `/`. Node 22 is read from `.node-version`.
+4. Deploy. You get an HTTPS URL (`https://airdraw-ai.<your-subdomain>.workers.dev`), and every push to `main` redeploys.
 
 Without Git: `npm run deploy` (builds, then uploads with Wrangler, which asks you to sign in).
 

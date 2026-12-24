@@ -1,3 +1,8 @@
+# The website: a Cloudflare Worker that only serves the built files (public/_headers applies).
+# The multiplayer server is separate, see server/wrangler.toml.
 name = "airdraw-ai"
-pages_build_output_dir = "dist"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-09-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
