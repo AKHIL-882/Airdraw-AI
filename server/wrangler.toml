@@ -13,4 +13,4 @@ new_sqlite_classes = ["BattleRoom"]
 
 [vars]
 # Set to your site's origin, for example "https://airdraw-ai.pages.dev".
-ALLOWED_ORIGINS = ""
+ALLOWED_ORIGINS = "https://airdraw-ai.worstthinker2k23.workers.dev"
