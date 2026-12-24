@@ -24,7 +24,8 @@ const SOUNDS: Partial<Record<GameEvent['type'], SoundId>> = { hit: 'pop', block:
 
 /** Where the arena sits on screen: centred above the controls, keeping its proportions. */
 function layout(width: number, height: number) {
-  const top = width < 640 ? 150 : 120
+  const header = parseFloat(document.documentElement.style.getPropertyValue('--top')) || 64
+  const top = header + (width < 640 ? 86 : 56)
   const bottom = Math.min(height * 0.36, 250)
   const scale = Math.min((width - 16) / ARENA.width, Math.max(height - top - bottom, 160) / ARENA.height)
   return { scale, x: (width - ARENA.width * scale) / 2, y: top }
@@ -401,7 +402,7 @@ export default function ArenaView({ videoRef, cameraReady, mirrored, onStartCame
 
       {connected && state && (
         <>
-          <div className="glass pointer-events-none absolute left-3 top-16 rounded-2xl px-3 py-2 text-xs" role="status">
+          <div className="glass pointer-events-none absolute left-3 top-[var(--top,4rem)] rounded-2xl px-3 py-2 text-xs" role="status">
             <p className="font-bold">
               {offline ? 'Practice' : `Room ${state.code}`} · {state.mode === 'team' ? 'Teams' : 'Free for all'}
               {state.phase === 'playing' && ` · ⏱ ${Math.ceil(state.timeLeft / 1000)}s`}
@@ -413,7 +414,7 @@ export default function ArenaView({ videoRef, cameraReady, mirrored, onStartCame
             )}
             {cameraReady && tracking !== 'ready' && <p className="text-white/60">{tracking === 'error' ? 'Hand tracking unavailable' : 'Loading hand tracking…'}</p>}
           </div>
-          <ol className="glass pointer-events-none absolute right-3 top-16 min-w-32 rounded-2xl px-3 py-2 text-xs" aria-label="Leaderboard">
+          <ol className="glass pointer-events-none absolute right-3 top-[var(--top,4rem)] min-w-32 rounded-2xl px-3 py-2 text-xs" aria-label="Leaderboard">
             {ranked.map((p, i) => (
               <li key={p.id} className={p.id === you ? 'font-bold text-cyan-200' : ''}>
                 {i + 1}. {p.avatar} {p.name} <span className="float-right pl-3 tabular-nums">{p.score} · {p.kos} KO</span>

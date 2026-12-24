@@ -173,7 +173,7 @@ export default function NinjaView({ videoRef, cameraReady, mirrored, onStartCame
           release(e.clientX - box.left, e.clientY - box.top)
         }}
       />
-      <div className="glass pointer-events-none absolute left-3 top-16 rounded-2xl px-3 py-2 text-sm" role="status">
+      <div className="glass pointer-events-none absolute left-3 top-[var(--top,4rem)] rounded-2xl px-3 py-2 text-sm" role="status">
         <p className="text-xs text-white/60">{message}</p>
         <p className="font-bold">
           🎯 {score.hits}/{score.throws} hits · {score.points} points

@@ -27,7 +27,7 @@ export default function Gallery({ onTry }: { onTry: (module: ModuleId) => void }
     { module: 'ninja', title: 'Ninja Magic', rows: [...NINJA, ...BALLS.map((b) => [b.emoji, b.name, 'Choose it before charging'])] },
   ]
   return (
-    <section className="pointer-events-auto absolute inset-0 overflow-y-auto px-3 pb-6 pt-20" aria-label="Gesture Gallery">
+    <section className="pointer-events-auto absolute inset-0 overflow-y-auto px-3 pb-6 pt-[calc(var(--top,4rem)+0.5rem)]" aria-label="Gesture Gallery">
       <div className="mx-auto max-w-3xl">
         <h2 className="text-xl font-bold">📖 Gesture Gallery</h2>
         {groups.map((group) => (

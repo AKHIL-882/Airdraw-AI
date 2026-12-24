@@ -39,7 +39,6 @@ interface Life {
 export default function App() {
   const camera = useCamera()
   const [mode, setMode] = useState<ModuleId>('draw')
-  const [menu, setMenu] = useState(false)
   const [drawing, dispatch] = useReducer(drawingReducer, emptyDrawing)
   const [color, setColor] = useState(COLORS[0])
   const [size, setSize] = useState(SIZES[1])
@@ -62,6 +61,7 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const [palm, setPalm] = useState(0)
 
+  const headerRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const cursorRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -296,11 +296,17 @@ export default function App() {
     setResult(null)
     setShowHistory(false)
     setNotice('')
-    setMenu(false)
     setMode(next)
   }
-  const moduleInfo = MODULES.find((m) => m.id === mode)!
   const cameraViews = { videoRef: camera.videoRef, cameraReady: cameraOn, mirrored: camera.facing === 'user', onStartCamera: () => void camera.start(camera.facing) }
+
+  // The navigation wraps differently on every screen, so panels below it are placed from its real height.
+  useEffect(() => {
+    const header = headerRef.current!
+    const observer = new ResizeObserver(() => document.documentElement.style.setProperty('--top', `${header.offsetHeight}px`))
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
 
   const pointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
@@ -379,13 +385,10 @@ export default function App() {
           </Suspense>
         )}
 
-        <header className="relative flex flex-wrap items-center gap-2 p-3">
+        <header ref={headerRef} className="relative flex flex-wrap items-center gap-2 p-3">
           <h1 className="glass pointer-events-auto rounded-2xl px-3 py-2 text-sm font-bold">
             ✨ AirDraw <span className="bg-gradient-to-r from-violet-400 to-cyan-300 bg-clip-text text-transparent">AI</span>
           </h1>
-          <button className="btn glass pointer-events-auto" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}>
-            {moduleInfo.icon} {moduleInfo.name} ▾
-          </button>
           {!life && drawMode && (
             <div className="glass rounded-2xl px-3 py-2 text-xs" role="status">
               <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${tracking.handVisible ? 'bg-emerald-400' : 'bg-white/30'}`} />
@@ -427,21 +430,24 @@ export default function App() {
               </button>
             )}
           </div>
-        </header>
-
-        {menu && (
-          <div className="glass rise pointer-events-auto absolute left-3 right-3 top-16 z-50 mx-auto grid max-h-[75%] max-w-xl grid-cols-1 gap-1.5 overflow-y-auto rounded-3xl !bg-slate-900/95 p-3 sm:grid-cols-2" role="menu" aria-label="Modules">
+          <nav className="pointer-events-auto flex w-full gap-1.5 overflow-x-auto sm:flex-wrap" aria-label="Sections">
             {MODULES.map((m) => (
-              <button key={m.id} role="menuitem" className={`btn flex items-center gap-3 text-left ${m.id === mode ? 'btn-primary' : ''}`} onClick={() => openModule(m.id)}>
-                <span className="text-2xl">{m.icon}</span>
-                <span>
-                  {m.name}
-                  <span className="block text-[11px] font-normal opacity-70">{m.about}</span>
-                </span>
+              <button
+                key={m.id}
+                title={m.about}
+                aria-current={m.id === mode ? 'page' : undefined}
+                className={`btn shrink-0 whitespace-nowrap ${m.id === mode ? 'btn-primary' : 'glass'}`}
+                onClick={(e) => {
+                  e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+                  openModule(m.id)
+                }}
+              >
+                {m.icon} {m.name}
               </button>
             ))}
-          </div>
-        )}
+          </nav>
+        </header>
+
 
         {showHistory && (
           <aside className="glass rise pointer-events-auto relative z-10 mx-3 ml-auto max-h-[55%] w-64 overflow-y-auto rounded-2xl p-3">

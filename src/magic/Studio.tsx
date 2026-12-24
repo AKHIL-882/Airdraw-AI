@@ -65,7 +65,7 @@ export default function Studio({ gestures, onChange, hands, seen, cameraReady, o
   const field = 'w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-sm outline-none focus:border-cyan-300'
 
   return (
-    <section className="glass rise pointer-events-auto absolute left-3 top-16 z-20 max-h-[75%] w-80 max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-3xl p-4" aria-label="Custom Gesture Studio">
+    <section className="glass rise pointer-events-auto absolute left-3 top-[var(--top,4rem)] z-20 max-h-[75%] w-80 max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-3xl p-4" aria-label="Custom Gesture Studio">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="font-bold">✨ Gesture Studio</h2>
         <button className="btn" onClick={onClose}>

@@ -17,7 +17,7 @@ export default function Settings({ onCleared }: { onCleared: () => void }) {
   }
 
   return (
-    <section className="pointer-events-auto absolute inset-0 overflow-y-auto px-3 pb-6 pt-20" aria-label="Settings">
+    <section className="pointer-events-auto absolute inset-0 overflow-y-auto px-3 pb-6 pt-[calc(var(--top,4rem)+0.5rem)]" aria-label="Settings">
       <div className="glass mx-auto flex max-w-md flex-col gap-4 rounded-3xl p-5 text-sm">
         <h2 className="text-xl font-bold">⚙️ Settings</h2>
         <label>

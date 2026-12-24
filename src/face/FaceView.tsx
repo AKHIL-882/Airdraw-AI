@@ -95,7 +95,7 @@ export default function FaceView({ videoRef, cameraReady, mirrored, onStartCamer
   return (
     <div className="absolute inset-0">
       <canvas ref={canvasRef} aria-label="Face emoji overlay" className="pointer-events-none absolute inset-0 h-full w-full" />
-      <div className="glass pointer-events-none absolute left-3 top-16 rounded-2xl px-3 py-2 text-sm" role="status">
+      <div className="glass pointer-events-none absolute left-3 top-[var(--top,4rem)] rounded-2xl px-3 py-2 text-sm" role="status">
         <p className="text-xs text-white/60">{message}</p>
         <p className="font-bold">{shown.length ? shown.map((e) => `${e.emoji} ${e.name}`).join(' · ') : '—'}</p>
       </div>

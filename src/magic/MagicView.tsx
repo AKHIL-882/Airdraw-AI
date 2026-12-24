@@ -260,7 +260,7 @@ export default function MagicView({ videoRef, cameraReady, mirrored, onStartCame
         </p>
       )}
 
-      <div className="glass pointer-events-none absolute left-3 top-16 rounded-2xl px-3 py-2 text-sm" role="status">
+      <div className="glass pointer-events-none absolute left-3 top-[var(--top,4rem)] rounded-2xl px-3 py-2 text-sm" role="status">
         <p className="text-xs text-white/60">
           <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${view.hands ? 'bg-emerald-400' : 'bg-white/30'}`} />
           {trackingText}
@@ -306,7 +306,7 @@ export default function MagicView({ videoRef, cameraReady, mirrored, onStartCame
       }} />}
 
       {panel && (
-        <aside className="glass rise absolute bottom-16 right-3 top-16 flex w-72 max-w-[calc(100%-1.5rem)] flex-col gap-3 overflow-y-auto rounded-3xl p-4" aria-label="Gesture Magic controls">
+        <aside className="glass rise absolute bottom-16 right-3 top-[var(--top,4rem)] flex w-72 max-w-[calc(100%-1.5rem)] flex-col gap-3 overflow-y-auto rounded-3xl p-4" aria-label="Gesture Magic controls">
           <h2 className="font-bold">🪄 Gesture Magic</h2>
           <div>
             <label className="block text-xs text-white/70">
