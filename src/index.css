@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #070814;
+  color: #e8eaff;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  overscroll-behavior: none;
+}
+
+@utility glass {
+  background: rgb(17 19 42 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+}
+
+@utility btn {
+  border-radius: 0.8rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgb(255 255 255 / 0.09);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, opacity 0.15s;
+  &:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.17);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+@utility btn-primary {
+  background: linear-gradient(120deg, #7c5cff, #20d5ff) !important;
+  color: #05060f;
+  &:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@utility rise {
+  animation: rise 0.35s ease-out;
+}
