@@ -1,6 +1,6 @@
 // Cache-first for the app and the AI model files, so repeat visits are fast and work offline.
 // Hugging Face is left alone: Transformers.js keeps its own cache of those (large) files.
-const CACHE = 'airdraw-v3'
+const CACHE = 'airdraw-v4'
 const MODEL_HOSTS = ['storage.googleapis.com', 'cdn.jsdelivr.net']
 
 self.addEventListener('install', () => self.skipWaiting())
@@ -13,6 +13,18 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim()),
   )
 })
+
+const isPage = (response) => (response.headers.get('content-type') ?? '').includes('text/html')
+
+/** A script or model file answered with a web page is a bad copy left over from a redeploy. */
+async function cacheFirst(request) {
+  const hit = await caches.match(request)
+  if (hit && !isPage(hit)) return hit
+  let response = await fetch(request)
+  // The browser's own cache can hold the bad copy too, so ask the server again.
+  if (!response.ok || isPage(response)) response = await fetch(request, { cache: 'reload' })
+  return isPage(response) ? Response.error() : store(request, response)
+}
 
 const store = async (request, response) => {
   // A full disk or an uncacheable response must never break the request itself.
@@ -34,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   const immutable = !sameOrigin || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/mediapipe/')
   event.respondWith(
     immutable
-      ? caches.match(request).then((hit) => hit ?? fetch(request).then((r) => store(request, r)))
+      ? cacheFirst(request)
       : fetch(request)
           .then((r) => store(request, r))
           .catch(async () => (await caches.match(request)) ?? Response.error()),
