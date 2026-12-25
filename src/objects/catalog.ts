@@ -1,5 +1,6 @@
 import type { SoundId } from '../audio/engine'
 import { subjectFor } from '../recognition/semantic'
+import { PICTURES } from './pictures'
 
 export interface ObjectAction {
   id: string
@@ -73,6 +74,7 @@ export const CATALOG: ObjectDef[] = [
   def('tulip', 'Tulip', '🌷', [], 'bloom', [act('idle', 'Sway', 'breeze'), act('bloom', 'Bloom', 'chime')]),
   def('rose', 'Rose', '🌹', [], 'bloom', [act('idle', 'Sway', 'breeze'), act('bloom', 'Bloom', 'chime')]),
   def('sunflower', 'Sunflower', '🌻', [], 'bloom', [act('idle', 'Sway', 'breeze'), act('bloom', 'Bloom', 'chime')]),
+  def('mountain', 'Mountain', '🏔️', [], 'sunrise', [act('idle', 'Clouds', 'breeze'), act('sunrise', 'Sunrise', 'harp'), act('spin', 'Turn', 'whoosh')]),
   def('palmTree', 'Palm tree', '🌴', ['palm tree'], 'storm', [act('idle', 'Sway', 'rustle'), act('storm', 'Sea wind', 'breeze')]),
   def('cat', 'Cat', '🐱', ['kitten', 'kitty'], 'jump', [
     act('idle', 'Purr', 'purr'),
@@ -127,13 +129,31 @@ export const CATALOG: ObjectDef[] = [
 ]
 
 /** Anything without a dedicated model comes to life as the user's own drawing in 3D. */
-export const DOODLE: ObjectDef = def('doodle', 'Your drawing', '✨', [], 'bounce', [
-  act('idle', 'Float', 'chime'),
-  act('bounce', 'Bounce', 'pop'),
-  act('spin', 'Spin', 'whoosh'),
-])
-
 export function resolveObject(label: string): ObjectDef {
   const key = (subjectFor(label)?.model ?? label).trim().toLowerCase()
-  return CATALOG.find((o) => o.id.toLowerCase() === key || o.name.toLowerCase() === key || o.aliases.includes(key)) ?? DOODLE
+  // A word's own picture beats a model of something merely similar: a police car is not just any car.
+  const made =
+    CATALOG.find((o) => o.id.toLowerCase() === key || o.name.toLowerCase() === key) ??
+    pictureObject(key) ??
+    CATALOG.find((o) => o.aliases.includes(key))
+  if (made) return made
+  // "red apple" or "big mountain": try the whole name first, then its words from the last one back.
+  for (const part of [key, ...key.split(/\s+/).reverse()]) {
+    const found = CATALOG.find((o) => o.aliases.includes(part) || o.name.toLowerCase() === part) ?? pictureObject(part)
+    if (found) return found
+  }
+  return generic(`card:${label.trim()}`, label.trim(), '✨')
+}
+
+const generic = (id: string, name: string, emoji: string) =>
+  def(id, name, emoji, [], 'bounce', [act('idle', 'Float', 'chime'), act('bounce', 'Bounce', 'pop'), act('spin', 'Spin', 'whoosh')])
+
+const byWord = new Map(Object.entries(PICTURES).map(([word, emoji]) => [word.toLowerCase(), { word, emoji }]))
+
+/** Words without a hand-built model still become the thing itself, as a thick cut-out of its picture. */
+function pictureObject(key: string): ObjectDef | undefined {
+  const found = byWord.get(key)
+  if (!found) return
+  const { word, emoji } = found
+  return generic(`picture:${emoji}`, word[0].toUpperCase() + word.slice(1), emoji)
 }

@@ -434,3 +434,30 @@ export function palmTree(): Model {
     fronds.forEach((f, i) => (f.rotation.x += sin(t * 2.2 * wind + i) * 0.08 * wind))
   })
 }
+
+export function mountain(): Model {
+  const root = new THREE.Group()
+  cyl(root, '#3f8f4a', [0, 0.04, 0], 1.25, 1.25, 0.08)
+  const peaks = pivot(root, [0, 0.08, 0])
+  // x, z, radius, height, rock colour
+  for (const [x, z, r, h, rock] of [[0, -0.1, 0.8, 1.5, '#6f7d96'], [-0.66, 0.24, 0.5, 0.92, '#8391aa'], [0.67, 0.3, 0.46, 0.8, '#5f6c85']] as const) {
+    cone(peaks, rock, [x, h / 2, z], r, h, undefined, 7)
+    // The snow cap is the tip of the same cone, a little wider so it does not flicker.
+    cone(peaks, '#f7faff', [x, h * 0.85, z], r * 0.31, h * 0.3, undefined, 7)
+  }
+  for (const [x, z] of [[-0.9, 0.55], [-0.3, 0.75], [0.25, 0.82], [0.95, 0.5], [-0.05, 0.98]]) {
+    cyl(root, '#7a4a25', [x, 0.13, z], 0.025, 0.025, 0.1)
+    cone(root, '#1f6b36', [x, 0.3, z], 0.11, 0.3, undefined, 10)
+  }
+  const sunball = ball(root, glow('#ffd23f', 1), [0.62, 1.45, -0.6], 0.19)
+  const clouds = [0, 1].map((i) => {
+    const cloud = pivot(root, [i ? 0.6 : -0.65, 1.1 + i * 0.25, 0.3 - i * 0.2])
+    for (const [x, y, s] of [[0, 0, 0.14], [-0.15, -0.03, 0.1], [0.15, -0.02, 0.11]]) ball(cloud, '#f4f8ff', [x, y, 0], s)
+    return cloud
+  })
+  return rig(root, (action, t) => {
+    clouds.forEach((c, i) => (c.position.x += sin(t * 0.6 + i * 3) * 0.3))
+    if (action === 'sunrise') sunball.position.y += min(1, (t % 5) / 3) * 1.1 - 1
+    else if (action === 'spin') peaks.rotation.y += t * 0.9
+  })
+}

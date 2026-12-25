@@ -70,8 +70,8 @@ The **🪄 Magic** tab turns hand gestures into particle effects and sounds: hea
 ## What is supported
 
 - **Recognition:** the 345 categories of Google's Quick, Draw! dataset, refined into specific subtypes using the drawing's shape. **Smart AI** (opt-in, about 150 MB, CLIP) adds subjects that dataset lacks, such as Santa, a rocket or a stocking. Neither is open-ended, and rough air drawings are often misread, which is why every prediction is confirmed and can be corrected.
-- **Dedicated 3D models:** cat, dog, bird, car, butterfly, lion, fish, human, tree, flower, house, sun, airplane, helicopter, clock, phone, decorated Christmas tree, palm tree, birthday cake, Santa, snowman, stocking, rocket, rainbow, umbrella, ice cream cone, tulip, rose, sunflower.
-- **Everything else:** your own strokes become a floating 3D object.
+- **Dedicated 3D models:** cat, dog, bird, car, butterfly, lion, fish, human, tree, flower, house, sun, airplane, helicopter, clock, phone, decorated Christmas tree, palm tree, birthday cake, Santa, snowman, stocking, rocket, rainbow, umbrella, ice cream cone, tulip, rose, sunflower, mountain.
+- **Every other word** the sketch model knows appears as a thick, animated cut-out of its picture (the device's emoji). A typed name with no picture appears as a name card.
 - **Look:** models are stylized and built in code, not photorealistic. Sounds are synthesized (the human uses the browser's speech voice). You can swap in GLB models, see [public/models/README.md](public/models/README.md).
 
 ## AR modes

@@ -85,8 +85,8 @@ export default function ResultPanel({ predictions, labels, error, shape, smart, 
           <option key={l} value={l} />
         ))}
       </datalist>
-      {object?.id === 'doodle' && (
-        <p className="mt-2 text-xs text-white/60">No dedicated 3D model for this yet, so your own drawing will come to life in 3D.</p>
+      {object?.id.startsWith('card:') && (
+        <p className="mt-2 text-xs text-white/60">There is no picture for that word yet, so it will appear as a name card. Try another name for it.</p>
       )}
 
       {!smart && (

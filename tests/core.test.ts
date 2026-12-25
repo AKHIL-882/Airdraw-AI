@@ -1,7 +1,8 @@
+import labels from './labels.json'
 import { describe, expect, it } from 'vitest'
 import { drawingReducer, emptyDrawing, type Stroke } from '../src/drawing/strokes'
 import { classifyGesture, GestureDebouncer, type Point } from '../src/hand/gestures'
-import { CATALOG, DOODLE, resolveObject } from '../src/objects/catalog'
+import { CATALOG, resolveObject } from '../src/objects/catalog'
 import { BUILDERS, buildModel } from '../src/three/models'
 
 /** A synthetic hand: wrist at the origin, each finger either straight or curled back. */
@@ -48,19 +49,27 @@ describe('drawing history', () => {
 })
 
 describe('objects', () => {
-  it('maps labels and aliases, and falls back to the drawing itself', () => {
+  it('has something real for every word the sketch model can say', () => {
+    expect(labels).toHaveLength(345)
+    expect(labels.filter((word) => resolveObject(word).id.startsWith('card:'))).toEqual([])
+  })
+
+  it('maps labels and aliases, and turns other words into pictures, never the drawing', () => {
     expect(resolveObject('Aeroplane').id).toBe('airplane')
-    expect(resolveObject('smiley face').id).toBe('human')
-    expect(resolveObject('banana')).toBe(DOODLE)
+    expect(resolveObject('smiley face').id).toBe('picture:😊')
+    expect(resolveObject('banana').id).toBe('picture:🍌')
+    expect(resolveObject('big mountain').id).toBe('mountain')
+    expect(resolveObject('police car').id).toBe('picture:🚓')
+    expect(resolveObject('qwerty').id).toBe('card:qwerty')
   })
 
   it('has a model and consistent actions for every catalog entry', () => {
     expect(Object.keys(BUILDERS).sort()).toEqual(CATALOG.map((o) => o.id).sort())
-    for (const object of [...CATALOG, DOODLE]) {
+    for (const object of CATALOG) {
       const ids = object.actions.map((a) => a.id)
       expect(ids[0]).toBe('idle')
       expect(ids).toContain(object.tap)
-      const model = buildModel(object.id, [stroke])
+      const model = buildModel(object.id)
       for (const id of ids) {
         model.update(id, 0.7)
         model.root.updateMatrixWorld(true)

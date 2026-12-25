@@ -23,7 +23,7 @@ function ObjectModel({ objectId, strokes, action }: Pick<StageProps, 'objectId' 
   // A colour the user deliberately switched to (not the default cyan) carries over to the model.
   const color = strokes[0]?.color
   const tint = color && color !== '#20d5ff' && color !== '#ffffff' ? color : undefined
-  const builtIn = useMemo(() => buildModel(objectId, strokes, tint), [objectId, strokes, tint])
+  const builtIn = useMemo(() => buildModel(objectId, tint), [objectId, tint])
   const [override, setOverride] = useState<{ id: string; model: Model } | null>(null)
   const model = override?.id === objectId ? override.model : builtIn
   const started = useRef({ action: '', at: 0 })
